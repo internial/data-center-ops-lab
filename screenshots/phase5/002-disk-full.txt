@@ -1,4 +1,4 @@
-Incident: DC-002 Disk full
+Incident: 002 Disk full
 Machine: VM1 (rhel-node1, 192.168.64.2)
 
 1) Problem

@@ -1,4 +1,4 @@
-Incident: DC-003 Name lookup (DNS) failure
+Incident: 003 Name lookup (DNS) failure
 Machine: VM1 (rhel-node1, 192.168.64.2)
 
 1) Problem

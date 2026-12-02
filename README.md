@@ -49,16 +49,16 @@ For each incident, I simulated the problem, investigated it, fixed it, verified 
 
 | ID | Incident | What happened | Result |
 |---|---|---|---|
-| DC-001 | Remote login failure | Remote login service stopped | Restarted and verified |
-| DC-002 | Disk full | Main disk filled to 100% | Found large file, removed it, verified |
-| DC-003 | Name lookup failure | Server could not resolve website names | Restored correct settings, verified |
-| DC-004 | High processor usage | Processor was overloaded | Identified cause, stopped it, verified |
-| DC-005 | Memory pressure | Memory usage spiked | Identified cause, stopped it, verified |
-| DC-006 | Network connection down | Test network interface went down | Brought it back up, verified |
-| DC-007 | Failed service | A background service stopped | Restarted service, verified |
-| DC-008 | Mirrored disk degraded | One disk in mirror was removed | Re-added disk, recovered, verified |
-| DC-009 | Unexpected reboot check | Investigated reboot/log history | Confirmed system stable; noted logging improvement |
-| DC-010 | Bad network route | Wrong route blocked connectivity | Removed bad route, verified |
+| 001 | Remote login failure | Remote login service stopped | Restarted and verified |
+| 002 | Disk full | Main disk filled to 100% | Found large file, removed it, verified |
+| 003 | Name lookup failure | Server could not resolve website names | Restored correct settings, verified |
+| 004 | High processor usage | Processor was overloaded | Identified cause, stopped it, verified |
+| 005 | Memory pressure | Memory usage spiked | Identified cause, stopped it, verified |
+| 006 | Network connection down | Test network interface went down | Brought it back up, verified |
+| 007 | Failed service | A background service stopped | Restarted service, verified |
+| 008 | Mirrored disk degraded | One disk in mirror was removed | Re-added disk, recovered, verified |
+| 009 | Unexpected reboot check | Investigated reboot/log history | Confirmed system stable; noted logging improvement |
+| 010 | Bad network route | Wrong route blocked connectivity | Removed bad route, verified |
 
 Proof: `screenshots/phase5/`
 

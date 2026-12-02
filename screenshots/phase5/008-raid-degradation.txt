@@ -1,4 +1,4 @@
-Incident: DC-008 RAID degradation
+Incident: 008 RAID degradation
 Machine: VM1 (rhel-node1, 192.168.64.2)
 
 1) Problem

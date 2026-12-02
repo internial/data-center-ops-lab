@@ -1,4 +1,4 @@
-Incident: DC-009 Unexpected reboot (investigation)
+Incident: 009 Unexpected reboot (investigation)
 Machine: VM1 (rhel-node1, 192.168.64.2)
 
 1) Problem

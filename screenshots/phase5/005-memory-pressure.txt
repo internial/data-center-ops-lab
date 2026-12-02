@@ -1,4 +1,4 @@
-Incident: DC-005 Memory pressure
+Incident: 005 Memory pressure
 Machine: VM1 (rhel-node1, 192.168.64.2)
 
 1) Problem

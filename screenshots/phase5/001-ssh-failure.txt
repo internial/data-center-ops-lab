@@ -1,4 +1,4 @@
-Incident: DC-001 SSH failure
+Incident: 001 SSH failure
 Machine: VM1 (rhel-node1, 192.168.64.2)
 
 1) Problem

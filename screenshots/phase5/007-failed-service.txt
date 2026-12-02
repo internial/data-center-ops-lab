@@ -1,4 +1,4 @@
-Incident: DC-007 Failed service
+Incident: 007 Failed service
 Machine: VM1 (rhel-node1, 192.168.64.2)
 
 1) Problem

@@ -1,4 +1,4 @@
-Incident: DC-004 High CPU (processor overload)
+Incident: 004 High CPU (processor overload)
 Machine: VM1 (rhel-node1, 192.168.64.2)
 
 1) Problem
