@@ -1,0 +1,22 @@
+Incident: DC-009 Unexpected reboot (investigation)
+Machine: VM1 (rhel-node1, 192.168.64.2)
+
+1) Problem
+- Investigate reboot history (no actual reboot simulated to avoid disruption; investigation-only per lab).
+
+2) Investigation
+- last reboot showed boot history; system currently up 1 day 10+ hours.
+- journalctl -b -1 reported no persistent journal for previous boot (persistent journal not enabled).
+- Current boot logs accessible via journalctl -b 0.
+
+3) Root cause
+- N/A (investigation only). No unexpected reboot observed in current session.
+
+4) Resolution
+- N/A. Recommendation: enable persistent journaling (mkdir /var/log/journal, systemd-journald config) to retain logs across reboots.
+
+5) Verification
+- uptime and last reboot confirm system stable.
+
+6) Prevention
+- Enable persistent journal, configure remote syslog, monitor reboot events/uptime.

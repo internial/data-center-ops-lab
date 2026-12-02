@@ -1,0 +1,22 @@
+Incident: DC-002 Disk full
+Machine: VM1 (rhel-node1, 192.168.64.2)
+
+1) Problem
+- Root filesystem filled to 100%.
+
+2) Investigation
+- df -h / showed: /dev/mapper/rhel-root 7.4G 7.4G 112K 100% /
+- du -sh /tmp/* showed /tmp/dc002 ~2.8G
+- find /tmp -type f -size +100M found /tmp/dc002/fill.img (2.8G)
+
+3) Root cause
+- Large test file /tmp/dc002/fill.img consumed available space.
+
+4) Resolution
+- Removed /tmp/dc002/fill.img and cleaned up directory.
+
+5) Verification
+- df -h / shows 63% used, 2.8G available.
+
+6) Prevention
+- Monitor disk usage with alerts at thresholds (e.g., 80/90%). Clean temp files, enforce quotas, log rotation.

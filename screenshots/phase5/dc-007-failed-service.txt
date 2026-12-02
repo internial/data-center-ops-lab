@@ -1,0 +1,20 @@
+Incident: DC-007 Failed service
+Machine: VM1 (rhel-node1, 192.168.64.2)
+
+1) Problem
+- crond service stopped (inactive/dead).
+
+2) Investigation
+- systemctl status crond showed inactive (dead). journalctl showed service stopped.
+
+3) Root cause
+- crond was intentionally stopped (simulation).
+
+4) Resolution
+- Started crond: systemctl start crond.
+
+5) Verification
+- systemctl status crond shows active (running).
+
+6) Prevention
+- Monitor critical services, enable restart policies, alert on service failure.

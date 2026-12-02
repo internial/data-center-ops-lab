@@ -1,0 +1,64 @@
+===== SERVER HEALTH REPORT =====
+Date: Wed Dec  2 11:27:42 AM UTC 2026
+Hostname: rhel-node1
+
+===== CPU =====
+ 11:27:42 up 1 day, 10:32,  2 users,  load average: 0.73, 0.44, 0.35
+
+CPU(s):                                  2
+On-line CPU(s) list:                     0,1
+Thread(s) per core:                      1
+NUMA node0 CPU(s):                       0,1
+
+===== MEMORY =====
+               total        used        free      shared  buff/cache   available
+Mem:           1.7Gi       848Mi        48Mi       5.0Mi       894Mi       850Mi
+Swap:          1.0Gi        92Mi       931Mi
+
+===== DISK =====
+Filesystem             Size  Used Avail Use% Mounted on
+devtmpfs               828M     0  828M   0% /dev
+tmpfs                  850M     0  850M   0% /dev/shm
+tmpfs                  340M  8.0M  332M   3% /run
+efivarfs               256K   16K  241K   7% /sys/firmware/efi/efivars
+/dev/mapper/rhel-root  7.4G  4.6G  2.8G  63% /
+/dev/vda2              960M  215M  746M  23% /boot
+/dev/vda1              599M  7.8M  592M   2% /boot/efi
+tmpfs                  170M     0  170M   0% /run/user/1000
+/dev/md0               988M   24K  921M   1% /mnt/raid
+
+NAME          MAJ:MIN RM  SIZE RO TYPE  MOUNTPOINTS
+loop0           7:0    0    1G  0 loop  
+└─md0           9:0    0 1022M  0 raid1 /mnt/raid
+loop1           7:1    0    1G  0 loop  
+└─md0           9:0    0 1022M  0 raid1 /mnt/raid
+vda           252:0    0   10G  0 disk  
+├─vda1        252:1    0  600M  0 part  /boot/efi
+├─vda2        252:2    0    1G  0 part  /boot
+└─vda3        252:3    0  8.4G  0 part  
+  ├─rhel-root 253:0    0  7.4G  0 lvm   /
+  └─rhel-swap 253:1    0    1G  0 lvm   [SWAP]
+
+===== FAILED SERVICES =====
+  UNIT LOAD ACTIVE SUB DESCRIPTION
+0 loaded units listed.
+
+===== RECENT SYSTEM ERRORS (last 10) =====
+Dec 01 00:55:07 rhel-node1 kernel: Warning: Deprecated Driver is detected: ip_tables will not be maintained in a future major release and may be disabled
+Dec 01 00:55:07 rhel-node1 kernel: Warning: Deprecated Driver is detected: ip_tables_init will not be maintained in a future major release and may be disabled
+Dec 01 00:55:07 rhel-node1 kernel: Warning: Deprecated Driver is detected: nft_compat will not be maintained in a future major release and may be disabled
+Dec 01 00:55:07 rhel-node1 kernel: Warning: Deprecated Driver is detected: nft_compat_module_init will not be maintained in a future major release and may be disabled
+Dec 01 00:55:14 rhel-node1 kernel: Warning: Deprecated Driver is detected: ip_set will not be maintained in a future major release and may be disabled
+Dec 01 00:55:14 rhel-node1 kernel: Warning: Deprecated Driver is detected: ip_set_init will not be maintained in a future major release and may be disabled
+Dec 02 11:25:21 rhel-node1 kernel: md/raid1:md0: Disk failure on loop1, disabling device.
+                                   md/raid1:md0: Operation continuing on 1 devices.
+
+===== TOP PROCESSES (by CPU) =====
+USER         PID %CPU %MEM    VSZ   RSS TTY      STAT START   TIME COMMAND
+root        2437  5.8 30.9 1966880 537984 ?      Ssl  Dec01 121:19 /usr/local/bin/k3s server
+root        2452  0.8  3.9 1551320 68008 ?       Sl   Dec01  17:51 containerd 
+labuser     3241  0.6  2.0 1326232 36508 ?       Ssl  Dec01  14:01 /metrics-server --cert-dir=/tmp --secure-port=10250 --kubelet-preferred-address-types=InternalIP,ExternalIP,Hostname --kubelet-use-node-status-port --metric-resolution=15s --tls-cipher-suites=TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384,TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384,TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256,TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256,TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305,TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305
+root       79922  0.3  0.0      0     0 ?        I    11:25   0:00 [kworker/u8:4-xfs-cil/dm-0]
+root        3193  0.2  0.6 1273784 11580 ?       Sl   Dec01   4:15 /var/lib/rancher/k3s/data/10bae91d040ed73349935c6d1ce72fe9eedd59996e8758da3b1177613eded6f7/bin/containerd-shim-runc-v2 -namespace k8s.io -id 8ed269ae4b91bfcde0cee04a1d5043936797ddfd5c41d7177f5144561bf16239 -address /run/k3s/containerd/containerd.sock
+
+===== DONE =====

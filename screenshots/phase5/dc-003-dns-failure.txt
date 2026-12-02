@@ -1,0 +1,23 @@
+Incident: DC-003 Name lookup (DNS) failure
+Machine: VM1 (rhel-node1, 192.168.64.2)
+
+1) Problem
+- Name lookup failed; machine could not resolve website names.
+
+2) Investigation
+- Set bad nameserver (1.2.3.4) in /etc/resolv.conf.
+- curl https://google.com timed out on resolving (name lookup failed).
+- ping 8.8.8.8 still worked (0% loss) -> network path fine, only name lookup broken.
+- resolv.conf showed bad nameserver.
+
+3) Root cause
+- /etc/resolv.conf pointed to an invalid DNS server.
+
+4) Resolution
+- Restored /etc/resolv.conf from backup (original nameserver 192.168.64.1).
+
+5) Verification
+- curl https://google.com returned HTTP 301 (name resolved and connected).
+
+6) Prevention
+- Use managed DNS config (NetworkManager/systemd-resolved), monitor DNS resolution, keep backup of config.

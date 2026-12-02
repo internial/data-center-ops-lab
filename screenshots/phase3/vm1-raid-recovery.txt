@@ -1,0 +1,17 @@
+mdadm: added /dev/loop1
+---
+Personalities : [raid1] 
+md0 : active raid1 loop1[2] loop0[0]
+      1046528 blocks super 1.2 [2/1] [U_]
+      [=======>.............]  recovery = 38.3% (401920/1046528) finish=0.0min speed=401920K/sec
+      
+unused devices: <none>
+===
+             State : clean, degraded, recovering 
+    Active Devices : 1
+   Working Devices : 2
+    Failed Devices : 0
+    Rebuild Status : 38% complete
+    Number   Major   Minor   RaidDevice State
+       0       7        0        0      active sync   /dev/loop0
+       2       7        1        1      spare rebuilding   /dev/loop1

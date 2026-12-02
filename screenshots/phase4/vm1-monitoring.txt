@@ -1,0 +1,32 @@
+=== MPSTAT ===
+bash: line 1: mpstat: command not found
+
+=== FREE ===
+               total        used        free      shared  buff/cache   available
+Mem:           1.7Gi       848Mi        48Mi       5.0Mi       893Mi       850Mi
+Swap:          1.0Gi        92Mi       931Mi
+
+=== IOSTAT ===
+bash: line 1: iostat: command not found
+
+=== DF ===
+Filesystem             Size  Used Avail Use% Mounted on
+devtmpfs               828M     0  828M   0% /dev
+tmpfs                  850M     0  850M   0% /dev/shm
+tmpfs                  340M  8.0M  332M   3% /run
+efivarfs               256K   16K  241K   7% /sys/firmware/efi/efivars
+/dev/mapper/rhel-root  7.4G  4.6G  2.8G  63% /
+/dev/vda2              960M  215M  746M  23% /boot
+/dev/vda1              599M  7.8M  592M   2% /boot/efi
+tmpfs                  170M     0  170M   0% /run/user/1000
+/dev/md0               988M   24K  921M   1% /mnt/raid
+
+=== PS TOP ===
+USER         PID %CPU %MEM    VSZ   RSS TTY      STAT START   TIME COMMAND
+root        2437  5.8 30.9 1966880 537984 ?      Ssl  Dec01 121:18 /usr/local/bin/k3s server
+root        2452  0.8  3.9 1551320 68004 ?       Sl   Dec01  17:51 containerd 
+labuser     3241  0.6  2.0 1326232 36508 ?       Ssl  Dec01  14:01 /metrics-server --cert-dir=/tmp --secure-port=10250 --kubelet-preferred-address-types=InternalIP,ExternalIP,Hostname --kubelet-use-node-status-port --metric-resolution=15s --tls-cipher-suites=TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384,TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384,TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256,TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256,TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305,TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305
+root       79922  0.3  0.0      0     0 ?        I    11:25   0:00 [kworker/u8:4-xfs-cil/dm-0]
+root        3193  0.2  0.7 1273784 12436 ?       Sl   Dec01   4:15 /var/lib/rancher/k3s/data/10bae91d040ed73349935c6d1ce72fe9eedd59996e8758da3b1177613eded6f7/bin/containerd-shim-runc-v2 -namespace k8s.io -id 8ed269ae4b91bfcde0cee04a1d5043936797ddfd5c41d7177f5144561bf16239 -address /run/k3s/containerd/containerd.sock
+root        3386  0.2  0.7 1273784 12548 ?       Sl   Dec01   4:12 /var/lib/rancher/k3s/data/10bae91d040ed73349935c6d1ce72fe9eedd59996e8758da3b1177613eded6f7/bin/containerd-shim-runc-v2 -namespace k8s.io -id 15f98907ebdd814b0bc861b7e419a5b1d3b257e6b5592eed38df73f7f07dda43 -address /run/k3s/containerd/containerd.sock
+65532       3443  0.2  1.4 1330204 24936 ?       Ssl  Dec01   5:19 /coredns -conf /etc/coredns/Corefile

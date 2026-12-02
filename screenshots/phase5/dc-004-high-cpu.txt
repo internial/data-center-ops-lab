@@ -1,0 +1,21 @@
+Incident: DC-004 High CPU (processor overload)
+Machine: VM1 (rhel-node1, 192.168.64.2)
+
+1) Problem
+- CPU usage spiked to 100%.
+
+2) Investigation
+- Ran stress-ng --cpu 2 --timeout 45s. mpstat showed ~100% CPU (all cores busy).
+- ps aux --sort=-%cpu showed stress-ng processes at ~90%+ CPU.
+
+3) Root cause
+- stress-ng intentionally overloaded the CPU.
+
+4) Resolution
+- Killed stress-ng processes (pkill stress-ng).
+
+5) Verification
+- stress-ng no longer in top processes; load average returning to normal.
+
+6) Prevention
+- Monitor CPU/load with alerts, set process/resource limits, identify runaway processes quickly.

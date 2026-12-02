@@ -1,0 +1,28 @@
+/dev/md0:
+           Version : 1.2
+     Creation Time : Wed Dec  2 11:25:07 2026
+        Raid Level : raid1
+        Array Size : 1046528 (1022.00 MiB 1071.64 MB)
+     Used Dev Size : 1046528 (1022.00 MiB 1071.64 MB)
+      Raid Devices : 2
+     Total Devices : 2
+       Persistence : Superblock is persistent
+
+       Update Time : Wed Dec  2 11:25:09 2026
+             State : clean, resyncing 
+    Active Devices : 2
+   Working Devices : 2
+    Failed Devices : 0
+     Spare Devices : 0
+
+Consistency Policy : resync
+
+     Resync Status : 57% complete
+
+              Name : rhel-node1:0  (local to host rhel-node1)
+              UUID : 1c25d725:b9fdbbc8:685481c7:d37ec7fc
+            Events : 9
+
+    Number   Major   Minor   RaidDevice State
+       0       7        0        0      active sync   /dev/loop0
+       1       7        1        1      active sync   /dev/loop1

@@ -1,0 +1,29 @@
+Incident: DC-001 SSH failure
+Machine: VM1 (rhel-node1, 192.168.64.2)
+
+1) Problem
+- Remote login (SSH) stopped working.
+
+2) Investigation
+- Command: ssh -o ConnectTimeout=5 labuser@192.168.64.2 'echo ok'
+  Result: "Connection refused"
+- From VM2: ping to VM1 succeeded (0% loss) -> network up, but SSH port refused.
+
+3) Root cause
+- sshd service was stopped.
+
+4) Resolution
+- Scheduled auto-restart in 60s and stopped sshd (controlled simulation). Service auto-restarted.
+
+5) Verification
+- systemctl status sshd shows: active (running).
+
+6) Prevention
+- Monitor sshd health, alert on service down, avoid stopping sshd over remote session without out-of-band console.
+---journal---
+Dec 02 11:24:58 rhel-node1 sshd-session[79748]: Accepted publickey for labuser from 192.168.64.1 port 59060 ssh2: ED25519 SHA256:u5Ox+PkLgQN2Ub619UkKAR3gSzUbhYdiUs1uF/gLLtE
+Dec 02 11:24:58 rhel-node1 sshd-session[79748]: pam_unix(sshd:session): session opened for user labuser(uid=1000) by labuser(uid=0)
+Dec 02 11:24:58 rhel-node1 sshd-session[79748]: pam_unix(sshd:session): session closed for user labuser
+Dec 02 11:25:01 rhel-node1 sshd-session[79782]: Accepted publickey for labuser from 192.168.64.1 port 59061 ssh2: ED25519 SHA256:u5Ox+PkLgQN2Ub619UkKAR3gSzUbhYdiUs1uF/gLLtE
+Dec 02 11:25:01 rhel-node1 sshd-session[79782]: pam_unix(sshd:session): session opened for user labuser(uid=1000) by labuser(uid=0)
+Dec 02 11:25:01 rhel-node1 sshd-session[79782]: pam_unix(sshd:session): session closed for user labuser

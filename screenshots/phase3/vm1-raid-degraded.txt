@@ -1,0 +1,16 @@
+=== FAIL ===
+=== REMOVE ===
+mdadm: hot removed /dev/loop1 from /dev/md0
+=== STAT ===
+Personalities : [raid1] 
+md0 : active raid1 loop0[0]
+      1046528 blocks super 1.2 [2/1] [U_]
+      
+unused devices: <none>
+=== DETAIL ===
+             State : clean, degraded 
+    Active Devices : 1
+   Working Devices : 1
+    Failed Devices : 0
+    Number   Major   Minor   RaidDevice State
+       0       7        0        0      active sync   /dev/loop0

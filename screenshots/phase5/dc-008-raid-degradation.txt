@@ -1,0 +1,20 @@
+Incident: DC-008 RAID degradation
+Machine: VM1 (rhel-node1, 192.168.64.2)
+
+1) Problem
+- RAID-1 array /dev/md0 became degraded (one disk missing).
+
+2) Investigation
+- cat /proc/mdstat showed [U_]; mdadm --detail showed State: clean, degraded, 1 active device.
+
+3) Root cause
+- /dev/loop1 was failed and removed (simulation).
+
+4) Resolution
+- Re-added /dev/loop1 to /dev/md0.
+
+5) Verification
+- Array rebuilt and returned to State: clean, [UU].
+
+6) Prevention
+- Monitor RAID health (mdadm --detail, /proc/mdstat), alert on degraded state, keep spare disks.

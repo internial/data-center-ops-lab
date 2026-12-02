@@ -1,0 +1,22 @@
+Incident: DC-005 Memory pressure
+Machine: VM1 (rhel-node1, 192.168.64.2)
+
+1) Problem
+- Memory usage spiked; available memory dropped sharply.
+
+2) Investigation
+- Ran stress-ng --vm 1 --vm-bytes 75% --timeout 45s.
+- free -h showed used ~1.1Gi of 1.7Gi, available ~570Mi (down from normal).
+- ps aux --sort=-%mem showed stress-ng using ~16% memory.
+
+3) Root cause
+- stress-ng intentionally consumed memory.
+
+4) Resolution
+- Killed stress-ng (pkill stress-ng).
+
+5) Verification
+- free -h shows memory back to normal (available ~778Mi).
+
+6) Prevention
+- Monitor memory/swap, set memory limits for workloads, investigate memory leaks, tune OOM behavior.

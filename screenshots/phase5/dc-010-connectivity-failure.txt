@@ -1,0 +1,20 @@
+Incident: DC-010 Connectivity failure (bad route)
+Machine: VM1 (rhel-node1, 192.168.64.2)
+
+1) Problem
+- Traffic to 10.0.0.0/8 was sent to a bad gateway, causing connectivity failure.
+
+2) Investigation
+- Added bad route: 10.0.0.0/8 via 192.168.64.99. ip route get showed traffic going to 192.168.64.99; ping 10.0.0.1 failed (100% loss).
+
+3) Root cause
+- Incorrect static route.
+
+4) Resolution
+- Removed bad route (ip route del 10.0.0.0/8 via 192.168.64.99).
+
+5) Verification
+- Bad route gone; ip route get 10.0.0.1 now uses default gateway 192.168.64.1.
+
+6) Prevention
+- Change control for routing, verify routes after changes, monitor reachability.

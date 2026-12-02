@@ -1,0 +1,20 @@
+Incident: DC-006 Network failure (interface down)
+Machine: VM1 (rhel-node1, 192.168.64.2)
+
+1) Problem
+- A network interface went down (simulated safely with a test dummy interface; main interface not touched to avoid lockout).
+
+2) Investigation
+- Created dummy1, brought it up, then set it down. ip link showed state DOWN.
+
+3) Root cause
+- Interface was administratively set down.
+
+4) Resolution
+- Brought interface back up (ip link set dummy1 up).
+
+5) Verification
+- ip link showed interface UP. Test interface cleaned up.
+
+6) Prevention
+- Monitor interface state, use redundant links, avoid changing main interface over SSH without console access.
